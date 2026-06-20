@@ -1,0 +1,1 @@
+ALTER TABLE public.client_statements ADD COLUMN fund_name text;

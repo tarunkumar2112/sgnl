@@ -1,0 +1,21 @@
+
+DROP POLICY IF EXISTS "Anon can view profiles" ON public.profiles;
+DROP POLICY IF EXISTS "Anon can view firms" ON public.firms;
+DROP POLICY IF EXISTS "Anon can view deals" ON public.deals;
+DROP POLICY IF EXISTS "Anon can view clients" ON public.clients;
+DROP POLICY IF EXISTS "Anon can view family_offices" ON public.family_offices;
+DROP POLICY IF EXISTS "Anon can view firm_executives" ON public.firm_executives;
+DROP POLICY IF EXISTS "Anon can view firm_intel" ON public.firm_intel;
+DROP POLICY IF EXISTS "Anon can view kpc_news" ON public.kpc_news;
+DROP POLICY IF EXISTS "Anon can view email_sequences" ON public.email_sequences;
+DROP POLICY IF EXISTS "Anon can view email_sequence_steps" ON public.email_sequence_steps;
+DROP POLICY IF EXISTS "Anon can view email_sequence_enrollments" ON public.email_sequence_enrollments;
+DROP POLICY IF EXISTS "Anon can view email_templates" ON public.email_templates;
+DROP POLICY IF EXISTS "Anon can view apollo_enrollments" ON public.apollo_enrollments;
+DROP POLICY IF EXISTS "Anon can view distributions" ON public.distributions;
+DROP POLICY IF EXISTS "Anon can view follow_up_tasks" ON public.follow_up_tasks;
+DROP POLICY IF EXISTS "Anon can view api_logs" ON public.api_logs;
+DROP POLICY IF EXISTS "Anon can view audit_log" ON public.audit_log;
+DROP POLICY IF EXISTS "Anon can view compliance_attestations" ON public.compliance_attestations;
+DROP POLICY IF EXISTS "Anon can view app_settings" ON public.app_settings;
+DROP POLICY IF EXISTS "Anon can view email_sequence_events" ON public.email_sequence_events;

@@ -1,0 +1,1 @@
+UPDATE profiles SET data_visibility = 'all', role = 'senior_sales' WHERE id = '857bf95d-ab82-4c33-8755-e34a373e9376';

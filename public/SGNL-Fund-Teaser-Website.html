@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGNL. — Coming Q3 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=DM+Sans:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #060E18;
+      --navy:     #0B1F33;
+      --blue:     #2F6BFF;
+      --white:    #FFFFFF;
+      --muted:    #67728D;
+      --neutral:  #9CA3AF;
+      --border:   rgba(47, 107, 255, 0.1);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden; /* one screen, no scroll */
+    }
+
+    /* ── Subtle grid ──────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(47,107,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,107,255,0.02) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+
+    /* ── Scan line ────────────────────────────── */
+    .scan {
+      position: fixed; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg,
+        transparent 0%, rgba(47,107,255,0.12) 30%,
+        rgba(47,107,255,0.3) 50%,
+        rgba(47,107,255,0.12) 70%, transparent 100%);
+      animation: scan 14s linear infinite;
+      pointer-events: none; z-index: 10;
+    }
+    @keyframes scan { from { top: -1px; } to { top: 100vh; } }
+
+    /* ── Layout ───────────────────────────────── */
+    .page {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 40px;
+      position: relative;
+      z-index: 2;
+      gap: 0;
+    }
+
+    /* ── Top label ────────────────────────────── */
+    .top-label {
+      position: fixed;
+      top: 32px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--muted);
+      opacity: 0; animation: fadeIn 0.8s ease 0.2s forwards;
+    }
+    .live-dot {
+      width: 5px; height: 5px;
+      background: var(--blue); border-radius: 50%;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:0.3; transform:scale(0.6); }
+    }
+
+    /* ── Waveform ─────────────────────────────── */
+    .waveform-wrap {
+      width: 100%; max-width: 600px;
+      margin-bottom: 52px;
+      opacity: 0; animation: fadeIn 1s ease 0.5s forwards;
+    }
+    #ecg { width: 100%; height: 96px; display: block; }
+
+    /* ── Logo ─────────────────────────────────── */
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(52px, 10vw, 86px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 1;
+      display: flex; align-items: flex-end; gap: 6px;
+      margin-bottom: 20px;
+      opacity: 0; animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+    .logo-dot {
+      width: clamp(10px, 1.8vw, 16px);
+      height: clamp(10px, 1.8vw, 16px);
+      background: var(--blue);
+      margin-bottom: clamp(6px, 1.2vw, 10px);
+      flex-shrink: 0;
+    }
+
+    /* ── Tagline ──────────────────────────────── */
+    .tagline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 56px;
+      opacity: 0; animation: fadeIn 0.8s ease 1.1s forwards;
+    }
+
+    /* ── Single line of copy ──────────────────── */
+    .copy {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(15px, 2.2vw, 19px);
+      font-weight: 400;
+      color: var(--neutral);
+      text-align: center;
+      line-height: 1.6;
+      max-width: 480px;
+      margin-bottom: 52px;
+      opacity: 0; animation: fadeUp 0.8s ease 1.3s forwards;
+    }
+    .copy strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* ── Email form ───────────────────────────── */
+    .form-wrap {
+      display: flex; gap: 0;
+      width: 100%; max-width: 420px;
+      opacity: 0; animation: fadeUp 0.8s ease 1.5s forwards;
+    }
+    .email-input {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-right: none;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      padding: 13px 16px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .email-input::placeholder {
+      color: var(--muted);
+    }
+    .email-input:focus {
+      border-color: rgba(47,107,255,0.4);
+      background: rgba(47,107,255,0.05);
+    }
+    .submit-btn {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 13px 20px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .submit-btn:hover { background: #4070ff; }
+    .submit-btn:active { transform: scale(0.98); }
+
+    .success {
+      display: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.1em;
+      color: var(--blue); padding: 14px 0;
+      text-transform: uppercase;
+    }
+    .success.show { display: block; }
+
+    /* ── Bottom label ─────────────────────────── */
+    .bottom-label {
+      position: fixed;
+      bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; align-items: center; gap: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+      opacity: 0; animation: fadeIn 0.8s ease 1.8s forwards;
+      white-space: nowrap;
+    }
+    .bottom-label a {
+      color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .bottom-label a:hover { color: var(--neutral); }
+    .sep { opacity: 0.3; }
+
+    /* ── Animations ───────────────────────────── */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 0 24px; }
+      .form-wrap { flex-direction: column; }
+      .email-input { border-right: 1px solid var(--border); border-bottom: none; }
+      .logo { font-size: 56px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scan"></div>
+
+<div class="top-label">
+  <div class="live-dot"></div>
+  Signal active &nbsp;·&nbsp; Q3 2025
+</div>
+
+<div class="page">
+
+  <!-- Waveform / Logo animation -->
+  <div class="waveform-wrap">
+    <canvas id="ecg"></canvas>
+  </div>
+
+  <!-- Logo -->
+  <div class="logo">
+    SGNL<div class="logo-dot"></div>
+  </div>
+
+  <!-- Tagline -->
+  <div class="tagline">Detect &nbsp;·&nbsp; Connect &nbsp;·&nbsp; Convert</div>
+
+  <!-- Copy -->
+  <div class="copy">
+    The RIA channel.<br>
+    <strong>Finally accessible at scale.</strong>
+  </div>
+
+  <!-- Email -->
+  <div class="form-wrap">
+    <input
+      class="email-input"
+      id="email"
+      type="email"
+      placeholder="institutional email"
+    />
+    <button class="submit-btn" onclick="submit()">Request access</button>
+  </div>
+  <div class="success" id="success">
+    // Request logged.
+  </div>
+
+</div>
+
+<div class="bottom-label">
+  <span>© 2025 SGNL Intelligence</span>
+  <span class="sep">/</span>
+  <a href="mailto:partnerships@sgnlintel.io">partnerships@sgnlintel.io</a>
+</div>
+
+<script>
+// ── Canvas setup ──────────────────────────────
+const canvas = document.getElementById('ecg');
+const ctx    = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  W = canvas.offsetWidth;
+  H = canvas.offsetHeight;
+  canvas.width  = W * devicePixelRatio;
+  canvas.height = H * devicePixelRatio;
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ── SGNL logo bars ────────────────────────────
+// Heights and opacities from brand guide
+const BARS  = [0.075, 0.125, 0.205, 0.285, 0.400, 0.285, 0.205, 0.125, 0.075];
+const OPACS = [0.25,  0.35,  0.50,  0.70,  1.0,   0.70,  0.50,  0.35,  0.25];
+const N     = BARS.length;
+const BAR_W = 7;
+const GAP   = 11;
+const UNIT  = BAR_W + GAP;
+const LOGO_W = N * UNIT - GAP;
+const CYCLE  = LOGO_W + 120;
+const SPEED  = 2.4;  // faster
+
+let offset = 0;
+let t = 0;
+
+function getBarHeight(i, groupPhase) {
+  // groupPhase 0→1 is one full animation cycle per logo group
+  // Wave sweeps left→right: bar 0 triggers first, bar 8 last
+  // Bars grow to their peak then fall back in sequence
+
+  const base    = BARS[i];
+  const maxScale = 1.0 + OPACS[i] * 1.6; // centre scales highest
+  const peak    = base * maxScale;
+
+  // Stagger: each bar's trigger point in the 0→1 cycle
+  // bar 0 at phase 0, bar 8 at phase 0.72, leaving tail for quiet
+  const triggerAt = (i / (N - 1)) * 0.72;
+  const riseLen   = 0.10; // how long a bar takes to fully rise
+  const fallLen   = 0.12; // how long it takes to fall back
+
+  const p = groupPhase - triggerAt;
+
+  let envelope;
+  if (p < 0) {
+    envelope = 0; // not yet triggered
+  } else if (p < riseLen) {
+    // Rising — smooth ease in
+    const x = p / riseLen;
+    envelope = x < 0.5 ? 2*x*x : -1+(4-2*x)*x; // smoothstep
+  } else if (p < riseLen + fallLen) {
+    // Falling — smooth ease out
+    const x = (p - riseLen) / fallLen;
+    envelope = 1 - (x < 0.5 ? 2*x*x : -1+(4-2*x)*x);
+  } else {
+    envelope = 0; // settled back
+  }
+
+  return base + (peak - base) * envelope;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  t += 0.026;
+
+  const mid = H / 2;
+  const amp = H * 0.46;
+  const startX = -(offset % CYCLE);
+
+  for (let rep = -1; rep <= Math.ceil(W / CYCLE) + 1; rep++) {
+    const logoLeft = startX + rep * CYCLE;
+
+    // Each group has its own phase — offset by rep so they feel independent
+    const groupPhase = ((t * 0.55) + rep * 0.28) % 1;
+
+    for (let i = 0; i < N; i++) {
+      const bx = logoLeft + i * UNIT;
+      if (bx + BAR_W < -4 || bx > W + 4) continue;
+
+      const h    = getBarHeight(i, groupPhase);
+      const barH = h * amp * 2;
+      const by   = mid - barH / 2;
+
+      const isCtr = i === 4;
+      const [r, g, b] = isCtr ? [47, 107, 255] : [156, 163, 175];
+      const op = OPACS[i];
+
+      // Vertical gradient — bright centre, fades to tips
+      const gradient = ctx.createLinearGradient(0, by, 0, by + barH);
+      gradient.addColorStop(0,    `rgba(${r},${g},${b},${op * 0.1})`);
+      gradient.addColorStop(0.25, `rgba(${r},${g},${b},${op * 0.7})`);
+      gradient.addColorStop(0.5,  `rgba(${r},${g},${b},${op * 1.0})`);
+      gradient.addColorStop(0.75, `rgba(${r},${g},${b},${op * 0.7})`);
+      gradient.addColorStop(1,    `rgba(${r},${g},${b},${op * 0.1})`);
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(bx, by, BAR_W, barH);
+
+      // Glow on centre bar — scales with height
+      if (isCtr) {
+        const glowR = 10 + h * 34;
+        const grd = ctx.createRadialGradient(bx + BAR_W/2, mid, 0, bx + BAR_W/2, mid, glowR);
+        grd.addColorStop(0, `rgba(47,107,255,${0.06 + h * 0.16})`);
+        grd.addColorStop(1, `rgba(47,107,255,0)`);
+        ctx.fillStyle = grd;
+        ctx.fillRect(bx - glowR, by - 8, BAR_W + glowR*2, barH + 16);
+      }
+    }
+  }
+
+  offset += SPEED;
+  requestAnimationFrame(draw);
+}
+draw();
+
+// ── Submit ────────────────────────────────────
+function submit() {
+  const el  = document.getElementById('email');
+  const msg = document.getElementById('success');
+  const btn = document.querySelector('.submit-btn');
+  const frm = document.querySelector('.form-wrap');
+
+  if (!el.value.trim() || !el.value.includes('@')) {
+    el.style.borderColor = 'rgba(255,60,60,0.5)';
+    setTimeout(() => el.style.borderColor = '', 1500);
+    return;
+  }
+
+  frm.style.display = 'none';
+  msg.classList.add('show');
+}
+
+document.getElementById('email').addEventListener('keydown', e => {
+  if (e.key === 'Enter') submit();
+});
+</script>
+</body>
+</html>

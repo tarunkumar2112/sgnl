@@ -1,0 +1,1 @@
+INSERT INTO public.app_settings (key, value) VALUES ('daily_analysis_limit', '60') ON CONFLICT (key) DO UPDATE SET value = '60', updated_at = now();

@@ -1,0 +1,1 @@
+DELETE FROM deals WHERE firm_name IN ('Blue Harbor Wealth', 'Atlas Investment Counsel', 'Pacific Coast Advisors', 'Evergreen Wealth Mgmt', 'Harrington Wealth Partners', 'Meridian Capital Advisors', 'Coastal Advisory Group', 'Summit Financial Group', 'Pinnacle Family Advisors');

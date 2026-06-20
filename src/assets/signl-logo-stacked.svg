@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="160" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Signal Mark - Centered -->
+  <g id="signal-mark" transform="translate(68, 20)">
+    <rect x="0" y="15" width="3" height="10" rx="1.5" fill="#6B7280" opacity="0.4"/>
+    <rect x="6" y="10" width="3" height="20" rx="1.5" fill="#6B7280" opacity="0.5"/>
+    <rect x="12" y="4" width="3" height="32" rx="1.5" fill="#6B7280" opacity="0.65"/>
+    <rect x="18" y="-2" width="3" height="44" rx="1.5" fill="#6B7280" opacity="0.8"/>
+    
+    <!-- Center bar -->
+    <rect x="24" y="-10" width="4" height="60" rx="2" fill="#2F6BFF"/>
+    
+    <rect x="32" y="-2" width="3" height="44" rx="1.5" fill="#6B7280" opacity="0.8"/>
+    <rect x="38" y="4" width="3" height="32" rx="1.5" fill="#6B7280" opacity="0.65"/>
+    <rect x="44" y="10" width="3" height="20" rx="1.5" fill="#6B7280" opacity="0.5"/>
+    <rect x="50" y="15" width="3" height="10" rx="1.5" fill="#6B7280" opacity="0.4"/>
+  </g>
+  
+  <!-- Wordmark - Below Mark -->
+  <g id="wordmark">
+    <text x="100" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="600" fill="#0A0A0A" letter-spacing="0.02em" text-anchor="middle">
+      SIGNL
+    </text>
+  </g>
+  
+  <!-- Tagline -->
+  <g id="tagline">
+    <text x="100" y="125" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="#6B7280" letter-spacing="0.25em" text-anchor="middle" style="text-transform: uppercase">
+      DETECT · CONNECT · CONVERT
+    </text>
+  </g>
+</svg>

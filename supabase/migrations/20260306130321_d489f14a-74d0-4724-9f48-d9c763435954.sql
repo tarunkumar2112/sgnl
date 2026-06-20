@@ -1,0 +1,1 @@
+ALTER TABLE public.clients ADD COLUMN assigned_to text NOT NULL DEFAULT '';

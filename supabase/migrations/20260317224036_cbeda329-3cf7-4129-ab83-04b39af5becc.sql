@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ALTER COLUMN contact_type SET DEFAULT 'wealth_advisor';

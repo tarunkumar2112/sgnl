@@ -1,0 +1,1 @@
+ALTER TABLE public.fund_update_deliveries ALTER COLUMN fund_report_id DROP NOT NULL;

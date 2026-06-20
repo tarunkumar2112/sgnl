@@ -1,0 +1,1 @@
+ALTER TABLE public.firms ADD COLUMN owner_id uuid REFERENCES public.profiles(id) ON DELETE SET NULL DEFAULT NULL;

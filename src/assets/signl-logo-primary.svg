@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="240" height="80" viewBox="0 0 240 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Signal Mark - Convergence Design -->
+  <g id="signal-mark">
+    <rect x="8" y="35" width="3" height="10" rx="1.5" fill="#6B7280" opacity="0.4"/>
+    <rect x="14" y="30" width="3" height="20" rx="1.5" fill="#6B7280" opacity="0.5"/>
+    <rect x="20" y="24" width="3" height="32" rx="1.5" fill="#6B7280" opacity="0.65"/>
+    <rect x="26" y="18" width="3" height="44" rx="1.5" fill="#6B7280" opacity="0.8"/>
+    <rect x="32" y="10" width="4" height="60" rx="2" fill="#2F6BFF"/>
+    <rect x="40" y="18" width="3" height="44" rx="1.5" fill="#6B7280" opacity="0.8"/>
+    <rect x="46" y="24" width="3" height="32" rx="1.5" fill="#6B7280" opacity="0.65"/>
+    <rect x="52" y="30" width="3" height="20" rx="1.5" fill="#6B7280" opacity="0.5"/>
+    <rect x="58" y="35" width="3" height="10" rx="1.5" fill="#6B7280" opacity="0.4"/>
+  </g>
+  
+  <!-- Wordmark: SGNL -->
+  <g id="wordmark" transform="translate(80, 0)">
+    <text x="0" y="50" font-family="'Space Grotesk', system-ui, sans-serif" font-size="36" font-weight="700" fill="#0A0A0A" letter-spacing="-0.02em">
+      SGNL
+    </text>
+    <!-- Blue dot -->
+    <circle cx="112" cy="47" r="4" fill="#2F6BFF"/>
+  </g>
+  
+  <!-- Tagline -->
+  <g id="tagline" transform="translate(0, 70)">
+    <text x="34" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="#6B7280" letter-spacing="0.25em" style="text-transform: uppercase">
+      DETECT · CONNECT · CONVERT
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,1 @@
+create policy "Public read collateral" on storage.objects for select using (bucket_id = 'collateral');

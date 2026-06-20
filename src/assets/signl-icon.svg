@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Signal Mark - Icon Only -->
+  <g id="signal-icon">
+    <!-- Outer bars -->
+    <rect x="8" y="27" width="4" height="10" rx="2" fill="#6B7280" opacity="0.4"/>
+    <rect x="16" y="22" width="4" height="20" rx="2" fill="#6B7280" opacity="0.5"/>
+    <rect x="24" y="16" width="4" height="32" rx="2" fill="#6B7280" opacity="0.65"/>
+    <rect x="32" y="10" width="4" height="44" rx="2" fill="#6B7280" opacity="0.8"/>
+    
+    <!-- Center bar - signal moment -->
+    <rect x="40" y="4" width="5" height="56" rx="2.5" fill="#2F6BFF"/>
+    
+    <!-- Outer bars (right) -->
+    <rect x="49" y="10" width="4" height="44" rx="2" fill="#6B7280" opacity="0.8"/>
+    <rect x="57" y="16" width="4" height="32" rx="2" fill="#6B7280" opacity="0.65"/>
+  </g>
+</svg>

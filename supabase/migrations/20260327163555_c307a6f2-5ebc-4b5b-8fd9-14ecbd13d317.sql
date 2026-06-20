@@ -1,0 +1,21 @@
+
+CREATE POLICY "Anon can view profiles" ON public.profiles FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view firms" ON public.firms FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view deals" ON public.deals FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view clients" ON public.clients FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view family_offices" ON public.family_offices FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view firm_executives" ON public.firm_executives FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view firm_intel" ON public.firm_intel FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view kpc_news" ON public.kpc_news FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view email_sequences" ON public.email_sequences FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view email_sequence_steps" ON public.email_sequence_steps FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view email_sequence_enrollments" ON public.email_sequence_enrollments FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view email_templates" ON public.email_templates FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view apollo_enrollments" ON public.apollo_enrollments FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view distributions" ON public.distributions FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view follow_up_tasks" ON public.follow_up_tasks FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view api_logs" ON public.api_logs FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view audit_log" ON public.audit_log FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view compliance_attestations" ON public.compliance_attestations FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view app_settings" ON public.app_settings FOR SELECT TO anon USING (true);
+CREATE POLICY "Anon can view email_sequence_events" ON public.email_sequence_events FOR SELECT TO anon USING (true);

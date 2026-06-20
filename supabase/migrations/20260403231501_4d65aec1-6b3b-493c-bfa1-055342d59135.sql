@@ -1,0 +1,1 @@
+ALTER TABLE public.collateral ADD COLUMN generated_content jsonb DEFAULT NULL;

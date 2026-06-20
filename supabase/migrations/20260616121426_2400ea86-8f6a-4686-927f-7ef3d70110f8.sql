@@ -1,0 +1,1 @@
+ALTER TABLE public.kpc_news ADD COLUMN IF NOT EXISTS audience TEXT NOT NULL DEFAULT 'all';
